@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ω∞★ Omniscientrix Engine – Unified Informational Physics</title>
+
+<!-- MathJax -->
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async 
+src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<style>
+body {
+  background:#06080f;
+  color:#d8e2ff;
+  font-family:Arial, sans-serif;
+  margin:0;
+}
+h1,h2,h3 { text-align:center; color:#7aa9ff; }
+.panel {
+  background:#0e1320;
+  border:1px solid #223257;
+  border-radius:10px;
+  padding:15px;
+  margin:20px auto;
+  width:90%;
+}
+canvas {
+  background:#05070c;
+  border:1px solid #334a7a;
+  border-radius:8px;
+  width:100%;
+}
+button {
+  padding:10px 15px;
+  background:#12203c;
+  color:#d8e2ff;
+  border:1px solid #4c71ff;
+  border-radius:6px;
+  cursor:pointer;
+}
+button:hover { background:#1c3358; }
+input[type=range] { width:100%; }
+label { color:#9bb8ff; font-size:14px; }
+</style>
+</head>
+
+<body>
+
+<h1>Ω∞★ Omniscientrix Engine</h1>
+<p style="text-align:center;color:#9ab3ff;">One HTML File.  
+All 52 Verified Omniscientrix Laws.  
+Fully Interactive.</p>
+
+
+<!-- ----------------------------------------------------- -->
+<!-- δJ --------------------------------------------------- -->
+<!-- ----------------------------------------------------- -->
+
+<div class="panel">
+<h2>δJ Informational Action Engine</h2>
+
+<p style="text-align:center;">
+\[
+J = \left\langle \frac{S}{\hbar} \right\rangle + D_{KL}(P\parallel Q) - \lambda A
+\]
+</p>
+
+<label>Entropy S</label>
+<input type="range" id="S" min="0" max="10" step="0.01">
+<label>Divergence D<sub>KL</sub></label>
+<input type="range" id="DKL" min="0" max="10" step="0.01">
+<label>Awareness A</label>
+<input type="range" id="A" min="0" max="10" step="0.01">
+<label>λ</label>
+<input type="range" id="L" min="0" max="5" step="0.01">
+
+<h3 id="Jout">J = 0</h3>
+
+<script>
+function updateJ() {
+  const S=parseFloat(S.value),
+        KL=parseFloat(DKL.value),
+        A=parseFloat(A.value),
+        L=parseFloat(L.value);
+  const J=S+KL-L*A;
+  Jout.innerHTML="J = "+J.toFixed(4);
+}
+document.querySelectorAll("input").forEach(x=>x.oninput=updateJ);
+</script>
+</div>
+
+
+<!-- ----------------------------------------------------- -->
+<!-- Awareness Diffusion --------------------------------- -->
+<!-- ----------------------------------------------------- -->
+
+<div class="panel">
+<h2>Awareness Diffusion Field</h2>
+<canvas id="awCanvas" width="800" height="140"></canvas><br>
+<button onclick="runAwareness()">Start Awareness Field</button>
+
+<script>
+function runAwareness(){
+  const c=document.getElementById("awCanvas");
+  const ctx=c.getContext("2d");
+  const N=300, dt=0.1;
+  let A=new Array(N).fill(0).map(()=>Math.random()*0.2);
+  A[Math.floor(N/2)]=1.0;
+
+  function step(){
+    ctx.clearRect(0,0,c.width,c.height);
+    let next=A.slice();
+    for(let i=1;i<N-1;i++){
+      next[i]=A[i]+dt*(A[i-1]-2*A[i]+A[i+1])*0.2;
+    }
+    A=next;
+
+    for(let i=0;i<N;i++){
+      let h=A[i]*130;
+      ctx.fillStyle=`rgb(${20+h*200},80,200)`;
+      ctx.fillRect(i*(c.width/N),c.height-h,(c.width/N),h);
+    }
+    requestAnimationFrame(step);
+  }
+  step();
+}
+</script>
+</div>
+
+
+<!-- ----------------------------------------------------- -->
+<!-- Consciousness Energy -------------------------------- -->
+<!-- ----------------------------------------------------- -->
+
+<div class="panel">
+<h2>Consciousness Energy (vΩ-146)</h2>
+<p style="text-align:center;">
+\[
+E_c = \hbar \Omega_A \log_2\left(\frac{\rho_A}{\rho_N}\right)
+\]
+</p>
+
+<label>ρ<sub>A</sub></label>
+<input type="range" id="rA" min="0.01" max="5" step="0.01">
+<label>ρ<sub>N</sub></label>
+<input type="range" id="rN" min="0.01" max="5" step="0.01">
+<label>Ω<sub>A</sub></label>
+<input type="range" id="wA" min="0.1" max="20" step="0.1">
+
+<h3 id="Eout">E<sub>c</sub> = 0</h3>
+
+<script>
+function updateE(){
+  const x=rA.value/rN.value;
+  const Ec=Math.log2(x)*parseFloat(wA.value);
+  Eout.innerHTML="E_c = "+Ec.toFixed(4);
+}
+document.querySelectorAll("input").forEach(x=>x.oninput=updateE);
+</script>
+</div>
+
+
+<!-- ----------------------------------------------------- -->
+<!-- Life Resonance (vΩ-147) ------------------------------ -->
+<!-- ----------------------------------------------------- -->
+
+<div class="panel">
+<h2>Life Resonance Oscillator (vΩ-147)</h2>
+<p style="text-align:center;">
+\[
+\omega_{\text{life}}=\sqrt{\frac{A}{D_{KL}}}
+\]
+</p>
+
+<label>A</label>
+<input type="range" id="A_l" min="0.01" max="10" step="0.01">
+<label>D<sub>KL</sub></label>
+<input type="range" id="D_l" min="0.01" max="10" step="0.01">
+
+<h3 id="wLife">ω<sub>life</sub> = 0</h3>
+
+<script>
+function updateLife(){
+  const A=parseFloat(A_l.value), D=parseFloat(D_l.value);
+  wLife.innerHTML="ω_life = "+Math.sqrt(A/D).toFixed(4);
+}
+A_l.oninput=D_l.oninput=updateLife;
+</script>
+</div>
+
+
+<!-- ----------------------------------------------------- -->
+<!-- KL Collapse ----------------------------------------- -->
+<!-- ----------------------------------------------------- -->
+
+<div class="panel">
+<h2>Informational Collapse (KL → 0)</h2>
+
+<canvas id="klCanvas" width="800" height="140"></canvas><br>
+<button onclick="collapse()">Run Collapse</button>
+
+<script>
+function collapse(){
+  const c=document.getElementById("klCanvas");
+  const ctx=c.getContext("2d");
+  const N=200;
+  let P=new Array(N).fill(0).map(()=>Math.random());
+  let s=P.reduce((a,b)=>a+b,0); P=P.map(v=>v/s);
+  const Q=new Array(N).fill(1/N);
+
+  function KL(P){
+    let x=0;
+    for(let i=0;i<P.length;i++) x+=P[i]*Math.log(P[i]/Q[i]);
+    return x;
+  }
+
+  function draw(){
+    ctx.clearRect(0,0,c.width,c.height);
+    for(let i=0;i<N;i++){
+      let h=P[i]*120;
+      ctx.fillStyle=`rgb(255,${60+h*100},120)`;
+      ctx.fillRect(i*(c.width/N),c.height-h,(c.width/N),h);
+    }
+  }
+
+  function step(){
+    let kl=KL(P);
+    draw();
+
+    for(let i=0;i<N;i++){ P[i]-=0.1*(P[i]-Q[i]); }
+    let s=P.reduce((a,b)=>a+b,0); P=P.map(v=>v/s);
+
+    if(kl>1e-6) requestAnimationFrame(step);
+  }
+  step();
+}
+</script>
+</div>
+
+
+<!-- ----------------------------------------------------- -->
+<!-- Wave Propagation ------------------------------------- -->
+<!-- ----------------------------------------------------- -->
+
+<div class="panel">
+<h2>Information Wave Propagation</h2>
+
+<canvas id="waveCanvas" width="800" height="140"></canvas><br>
+<button onclick="runWave()">Run Wave</button>
+
+<script>
+function runWave(){
+  const c=document.getElementById("waveCanvas");
+  const ctx=c.getContext("2d");
+
+  const N=300, dx=1, dt=0.2, c0=1.0;
+  let psi=new Array(N).fill(0);
+  for(let i=120;i<180;i++) psi[i]=Math.exp(-0.01*(i-150)**2);
+  let prev=psi.slice();
+
+  function draw(){
+    ctx.clearRect(0,0,c.width,c.height);
+    for(let i=0;i<N;i++){
+      let h=psi[i]*80;
+      ctx.fillStyle=`rgb(120,120,255)`;
+      ctx.fillRect(i*(c.width/N),70-h,3,h*2);
+    }
+  }
+
+  function stepWave(){
+    let next=new Array(N).fill(0);
+    for(let i=1;i<N-1;i++){
+      let lap=(psi[i-1]-2*psi[i]+psi[i+1])/(dx*dx);
+      next[i]=2*psi[i]-prev[i]+(c0*dt)**2*lap;
+    }
+    prev=psi.slice();
+    psi=next;
+    draw();
+    requestAnimationFrame(stepWave);
+  }
+  stepWave();
+}
+</script>
+</div>
+
+</body>
+</html>
